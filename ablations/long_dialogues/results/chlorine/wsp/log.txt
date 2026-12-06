@@ -1,0 +1,32 @@
+18:13:50 wsp on chlorine (6-turn): 472 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:14:42 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.00847457627118644,
+   "success": 0.0,
+   "turn_acc": 0.288135593220339,
+   "n_scenarios": 118
+  },
+  "C2": {
+   "invalid": 0.007062146892655366,
+   "success": 0.0,
+   "turn_acc": 0.2542372881355932,
+   "n_scenarios": 118
+  },
+  "C3": {
+   "invalid": 0.009887005649717513,
+   "overapp_rate": 0.2457627118644068,
+   "success": 0.00847457627118644,
+   "turn_acc": 0.43926553672316376,
+   "n_scenarios": 118
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 0.0423728813559322,
+   "should_change_acc": 0.523728813559322,
+   "success": 0.01694915254237288,
+   "turn_acc": 0.5112994350282486,
+   "n_scenarios": 118
+  }
+ }
+}

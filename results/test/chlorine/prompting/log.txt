@@ -1,0 +1,66 @@
+13:15:16 prompting on chlorine/test: 3200 dialogues
+13:21:53 prompting on chlorine/test: 3200 dialogues
+13:23:25 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.049166666666666664,
+   "success": 0.0,
+   "turn_acc": 0.26166666666666666,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.05374999999999999,
+   "success": 0.00125,
+   "turn_acc": 0.245,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.04166666666666666,
+   "overapp_rate": 0.18,
+   "success": 0.09,
+   "turn_acc": 0.44875,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.008333333333333333,
+   "post_change_success": 0.25125,
+   "should_change_acc": 0.501875,
+   "success": 0.13375,
+   "turn_acc": 0.4908333333333333,
+   "n_scenarios": 800
+  }
+ }
+}
+13:57:59 prompting on chlorine/test: 3200 dialogues
+14:57:39 prompting on chlorine/test: 3200 dialogues
+15:00:16 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.05208333333333333,
+   "success": 0.0,
+   "turn_acc": 0.265,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.05333333333333332,
+   "success": 0.0025,
+   "turn_acc": 0.25,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.04083333333333333,
+   "overapp_rate": 0.180625,
+   "success": 0.09,
+   "turn_acc": 0.4491666666666667,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.00875,
+   "post_change_success": 0.25375,
+   "should_change_acc": 0.50375,
+   "success": 0.14,
+   "turn_acc": 0.49375,
+   "n_scenarios": 800
+  }
+ }
+}

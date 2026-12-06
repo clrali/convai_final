@@ -1,0 +1,32 @@
+18:12:53 rome on chlorine (6-turn): 472 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:13:45 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.036723163841807904,
+   "success": 0.0,
+   "turn_acc": 0.27259887005649713,
+   "n_scenarios": 118
+  },
+  "C2": {
+   "invalid": 0.022598870056497175,
+   "success": 0.0,
+   "turn_acc": 0.231638418079096,
+   "n_scenarios": 118
+  },
+  "C3": {
+   "invalid": 0.016949152542372878,
+   "overapp_rate": 0.19279661016949154,
+   "success": 0.0,
+   "turn_acc": 0.4632768361581921,
+   "n_scenarios": 118
+  },
+  "C4": {
+   "invalid": 0.00847457627118644,
+   "post_change_success": 0.05084745762711865,
+   "should_change_acc": 0.5220338983050847,
+   "success": 0.01694915254237288,
+   "turn_acc": 0.5014124293785311,
+   "n_scenarios": 118
+  }
+ }
+}

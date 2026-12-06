@@ -1,0 +1,32 @@
+18:18:11 wsp on mass (6-turn): 480 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:19:03 {
+ "mass": {
+  "C1": {
+   "invalid": 0.0027777777777777775,
+   "success": 0.0,
+   "turn_acc": 0.2875,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 0.0,
+   "turn_acc": 0.2930555555555555,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.2708333333333333,
+   "success": 0.0,
+   "turn_acc": 0.4055555555555556,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 0.025,
+   "should_change_acc": 0.47333333333333333,
+   "success": 0.0,
+   "turn_acc": 0.475,
+   "n_scenarios": 120
+  }
+ }
+}

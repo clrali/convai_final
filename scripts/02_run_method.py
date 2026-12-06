@@ -16,7 +16,7 @@ def main():
     ap = base_parser(__doc__)
     ap.add_argument("--method", required=True, choices=ALL_METHODS)
     ap.add_argument("--rule", required=True, choices=["chlorine", "mass"])
-    ap.add_argument("--part", default="test", choices=["test", "dev_select", "dev_train"])
+    ap.add_argument("--part", default="test", choices=["test", "validation", "dev_train"])
     ap.add_argument("--edit", default=None, help="edit/adapter path (default: frozen primary)")
     ap.add_argument("--tag", default=None, help="output name (default: method)")
     ap.add_argument("--limit", type=int, default=None, help="first N scenarios (debug)")

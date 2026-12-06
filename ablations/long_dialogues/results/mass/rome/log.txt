@@ -1,0 +1,32 @@
+18:17:15 rome on mass (6-turn): 480 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:18:07 {
+ "mass": {
+  "C1": {
+   "invalid": 0.00972222222222222,
+   "success": 0.0,
+   "turn_acc": 0.2805555555555556,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.020833333333333332,
+   "success": 0.0,
+   "turn_acc": 0.2708333333333333,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.011111111111111112,
+   "overapp_rate": 0.22916666666666666,
+   "success": 0.008333333333333333,
+   "turn_acc": 0.44166666666666665,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.004166666666666667,
+   "post_change_success": 0.03333333333333333,
+   "should_change_acc": 0.45833333333333337,
+   "success": 0.025,
+   "turn_acc": 0.44166666666666665,
+   "n_scenarios": 120
+  }
+ }
+}

@@ -1,15 +1,15 @@
-"""Print a dev_select table: turn accuracy / dialogue success per condition for every method run."""
+"""Print a validation table: turn accuracy / dialogue success per condition for every method run."""
 import json
 import sys
 from pathlib import Path
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev_select")
+root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/validation")
 order = ["oracle", "unedited", "prompting"]
 for rule_dir in sorted(root.iterdir()):
     rule = rule_dir.name
     runs = sorted((p for p in rule_dir.iterdir() if (p / "summary.json").exists()),
                   key=lambda p: (order.index(p.name) if p.name in order else 99, p.name))
-    print(f"\n## {rule} (dev_select)")
+    print(f"\n## {rule} (validation)")
     print(f"{'method':26s} | {'C1 acc/succ':>11s} | {'C2 acc/succ':>11s} | {'C3 acc/succ':>11s} {'over':>5s} | {'C4 acc/succ':>11s} {'post':>5s} | {'mean acc':>8s} {'mean succ':>9s}")
     for p in runs:
         s = json.load(open(p / "summary.json"))["summary"][rule]

@@ -1,4 +1,4 @@
-"""Score every WSP attempt on dev_select, pick the primary 0.1% edit per rule, freeze it,
+"""Score every WSP attempt on validation, pick the primary 0.1% edit per rule, freeze it,
 and estimate paired disagreement to check the test-set size (before opening the test set)."""
 import hashlib
 import json
@@ -17,7 +17,7 @@ from wspmol.stats import paired_bootstrap, required_n
 
 
 def dev_score(summ):
-    """Mean full-dialogue success across C1-C4 on dev_select."""
+    """Mean full-dialogue success across C1-C4 on validation."""
     vals = [summ[c]["success"] for c in ("C1", "C2", "C3", "C4")]
     return sum(vals) / len(vals)
 
@@ -34,7 +34,7 @@ def main():
     frozen = json.loads(FREEZE.read_text()) if FREEZE.exists() else {}
     prefix = "mock_wsp" if a.mock_agent else "wsp"
     for rule in a.rules:
-        dev = load(data_path(rule, "dev_select"))
+        dev = load(data_path(rule, "validation"))
         train_digest = hashlib.sha256(data_path(rule, "dev_train").read_bytes()).hexdigest()
         table = []
         for meta_path in sorted((ART / "edits").glob(f"{prefix}_{rule}_b*_a*.json")):
@@ -59,8 +59,12 @@ def main():
                 recs = run_dialogues(model, tok, dev, batch_size=a.batch_size)
             finally:
                 edit.revert(model)
-            save_records(recs, RESULTS / "dev_select" / rule / meta_path.stem / "predictions.jsonl")
-            summ = summarize(recs)[rule]
+            out = RESULTS / "validation" / rule / meta_path.stem
+            save_records(recs, out / "predictions.jsonl")
+            summary = summarize(recs)
+            dump({"info": {"method": "wsp_attempt", "rule": rule, "edit": str(pt),
+                           "sha256": digest}, "summary": summary}, out / "summary.json")
+            summ = summary[rule]
             table.append({"name": meta_path.stem, "usable": True, "budget": edit.meta["budget"],
                           "dev_score": dev_score(summ), "summary": summ, "sha256": digest})
             log(rule, meta_path.stem, f"dev_score={dev_score(summ):.3f}")
@@ -87,11 +91,11 @@ def main():
         frozen[rule].update(primary=best["name"], sha256=sha)
         log(f"{rule}: primary = {best['name']} (sha256 {sha[:12]})")
 
-        # power check on dev_select vs comparators already run on dev_select
+        # power check on validation vs comparators already run on validation
         power = {}
-        R = {"wsp": load_records(RESULTS / "dev_select" / rule / best["name"] / "predictions.jsonl")}
+        R = {"wsp": load_records(RESULTS / "validation" / rule / best["name"] / "predictions.jsonl")}
         for comp in ["unedited", "prompting", "sft_lora"]:
-            p = RESULTS / "dev_select" / rule / comp / "predictions.jsonl"
+            p = RESULTS / "validation" / rule / comp / "predictions.jsonl"
             if p.exists():
                 R[comp] = load_records(p)
         for comp, cond, metric in [("unedited", "C2", "success"), ("prompting", "C2", "success"),

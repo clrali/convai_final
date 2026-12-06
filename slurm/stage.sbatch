@@ -1,6 +1,6 @@
 #!/bin/bash
 # Usage: sbatch --export=ALL,STAGE=baselines_dev slurm/stage.sbatch
-# Stages: data pilot baselines_dev wsp adapt freeze test side analyze
+# Stages: data pilot baselines_dev wsp adapt freeze test side analyze wsp_results
 #SBATCH -J wsp-mol
 #SBATCH -N 1
 #SBATCH --ntasks=1

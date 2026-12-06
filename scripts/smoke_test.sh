@@ -14,7 +14,7 @@ python -m pytest -q tests
 python scripts/01_build_data.py --n-test 30 --n-dev 24
 python tests/make_tiny_model.py
 M="$WSPMOL_RUN_DIR/artifacts/tiny_model"
-for m in oracle unedited prompting; do python scripts/02_run_method.py --model "$M" --method $m --rule chlorine --part dev_select --limit 6; done
+for m in oracle unedited prompting; do python scripts/02_run_method.py --model "$M" --method $m --rule chlorine --part validation --limit 6; done
 for rule in chlorine mass; do
   for budget in 0.001 0.0001; do
     for attempt in 0 1; do

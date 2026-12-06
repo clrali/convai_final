@@ -1,0 +1,32 @@
+18:15:44 prompting on mass (6-turn): 480 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:16:36 {
+ "mass": {
+  "C1": {
+   "invalid": 0.02777777777777778,
+   "success": 0.0,
+   "turn_acc": 0.275,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.026388888888888892,
+   "success": 0.0,
+   "turn_acc": 0.2736111111111111,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0125,
+   "overapp_rate": 0.23125,
+   "success": 0.008333333333333333,
+   "turn_acc": 0.43611111111111106,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.015277777777777777,
+   "post_change_success": 0.03333333333333333,
+   "should_change_acc": 0.4283333333333334,
+   "success": 0.016666666666666666,
+   "turn_acc": 0.4319444444444444,
+   "n_scenarios": 120
+  }
+ }
+}

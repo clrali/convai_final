@@ -1,0 +1,32 @@
+18:16:40 sft_lora on mass (6-turn): 480 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:17:10 {
+ "mass": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 0.0,
+   "turn_acc": 0.4041666666666667,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 0.0,
+   "turn_acc": 0.4083333333333333,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.15,
+   "success": 0.4083333333333333,
+   "turn_acc": 0.8652777777777778,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 0.6416666666666667,
+   "should_change_acc": 0.9149999999999999,
+   "success": 0.15833333333333333,
+   "turn_acc": 0.8027777777777778,
+   "n_scenarios": 120
+  }
+ }
+}

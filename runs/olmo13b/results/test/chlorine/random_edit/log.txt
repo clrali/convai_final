@@ -1,0 +1,32 @@
+18:57:18 random_edit on chlorine/test: 3200 dialogues
+19:02:51 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.00041666666666666664,
+   "success": 0.36875,
+   "turn_acc": 0.7466666666666666,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 0.02625,
+   "turn_acc": 0.39583333333333326,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.00041666666666666664,
+   "overapp_rate": 0.1575,
+   "success": 0.59,
+   "turn_acc": 0.8420833333333333,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 0.60875,
+   "should_change_acc": 0.748125,
+   "success": 0.545,
+   "turn_acc": 0.8,
+   "n_scenarios": 800
+  }
+ }
+}

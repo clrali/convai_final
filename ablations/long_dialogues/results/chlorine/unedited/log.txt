@@ -1,0 +1,32 @@
+18:10:19 unedited on chlorine (6-turn): 472 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:11:14 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.029661016949152543,
+   "success": 0.0,
+   "turn_acc": 0.27824858757062143,
+   "n_scenarios": 118
+  },
+  "C2": {
+   "invalid": 0.019774011299435026,
+   "success": 0.0,
+   "turn_acc": 0.23587570621468923,
+   "n_scenarios": 118
+  },
+  "C3": {
+   "invalid": 0.019774011299435026,
+   "overapp_rate": 0.2055084745762712,
+   "success": 0.0,
+   "turn_acc": 0.44774011299435024,
+   "n_scenarios": 118
+  },
+  "C4": {
+   "invalid": 0.005649717514124294,
+   "post_change_success": 0.03389830508474576,
+   "should_change_acc": 0.5033898305084746,
+   "success": 0.00847457627118644,
+   "turn_acc": 0.4858757062146893,
+   "n_scenarios": 118
+  }
+ }
+}

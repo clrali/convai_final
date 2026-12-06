@@ -2,6 +2,7 @@
 import csv
 import json
 import random
+import os
 from pathlib import Path
 
 from common import ART, FREEZE, RESULTS, base_parser, dump
@@ -22,6 +23,7 @@ def main():
     ap.add_argument("--audit", type=int, default=100)
     a = ap.parse_args()
     base = RESULTS / a.part
+    os.makedirs(base, exist_ok=True)
     frozen = json.loads(FREEZE.read_text()) if a.part == "test" and FREEZE.exists() else {}
     R, all_recs = {}, []
     for rule_dir in sorted(p for p in base.iterdir() if p.is_dir()):

@@ -1,0 +1,33 @@
+18:48:28 random_edit seed 2 on mass/validation: 480 dialogues, model allenai/OLMo-2-0425-1B-Instruct, matched to wsp_mass_b0.001_a0
+18:48:33 entries 1478656, l2 2.9021
+18:48:54 {
+ "mass": {
+  "C1": {
+   "invalid": 0.016666666666666666,
+   "success": 0.0,
+   "turn_acc": 0.25277777777777777,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.005555555555555555,
+   "success": 0.008333333333333333,
+   "turn_acc": 0.24444444444444446,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.24166666666666667,
+   "success": 0.041666666666666664,
+   "turn_acc": 0.41388888888888886,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0027777777777777775,
+   "post_change_success": 0.18333333333333332,
+   "should_change_acc": 0.44166666666666665,
+   "success": 0.058333333333333334,
+   "turn_acc": 0.41944444444444445,
+   "n_scenarios": 120
+  }
+ }
+}

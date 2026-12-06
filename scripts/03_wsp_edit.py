@@ -3,7 +3,7 @@ import hashlib
 import json
 import os
 
-from common import ART, base_parser, data_path, dump, logger
+from common import ART, RESULTS, base_parser, data_path, dump, logger
 
 from wspmol.model import load_model
 from wspmol.scenarios import EDIT_PROJECTS, load
@@ -39,6 +39,11 @@ def main():
                 "max_probe_batches": a.max_probes, "max_steps": a.max_steps, "batch_size": a.batch_size}
     report = out / f"{name}.json"
     weights = out / f"{name}.pt"
+
+    def save_report(result):
+        dump(result, report)
+        dump(result, RESULTS / "wsp" / "edits" / report.name)
+
     if a.resume and report.is_file():
         prev = json.loads(report.read_text())
         if "target_model" in prev:
@@ -46,6 +51,7 @@ def main():
         if prev.get("stop_reason") != "api_error" and all(prev.get(k) == v for k, v in metadata.items()):
             if not prev["usable"] or (weights.is_file() and
                                       hashlib.sha256(weights.read_bytes()).hexdigest() == prev.get("sha256")):
+                save_report(prev)
                 log(f"Reusing completed attempt {name}")
                 return
     client = None
@@ -65,17 +71,17 @@ def main():
     res.update(metadata, cost_usd=cost_usd(res["usage"]))
 
     if res["stop_reason"] == "api_error":
-        dump({**res, "usable": False}, report)
+        save_report({**res, "usable": False})
         raise SystemExit(f"Editing API failed: {res['api_error']}. Partial transcript saved to {report}")
     if env.edit is None or (not res["finished"] and env.probe_batches < env.max_probe_batches):
         log(f"No submitted edit (stopped at {res['stop_reason']}, probes={env.probe_batches})")
-        dump({**res, "usable": False}, report)
+        save_report({**res, "usable": False})
         return
     env.edit.meta.update(metadata, spec=res["edit_spec"])
     env.edit.save(weights)
     res["sha256"] = hashlib.sha256(weights.read_bytes()).hexdigest()
     res.update({"usable": True, "entries": env.edit.n_entries(model), "l2": env.edit.l2_norm()})
-    dump(res, report)
+    save_report(res)
     log(f"saved {name}: entries={res['entries']} probes={res['probe_batches']} cost=${res['cost_usd']:.2f}")
 
 

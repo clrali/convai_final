@@ -1,0 +1,32 @@
+18:12:15 sft_lora on chlorine (6-turn): 472 dialogues, model allenai/OLMo-2-0425-1B-Instruct
+18:12:49 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 0.6779661016949152,
+   "turn_acc": 0.9378531073446327,
+   "n_scenarios": 118
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 0.5169491525423728,
+   "turn_acc": 0.8968926553672316,
+   "n_scenarios": 118
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.00423728813559322,
+   "success": 0.8728813559322034,
+   "turn_acc": 0.9788135593220338,
+   "n_scenarios": 118
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 0.9152542372881356,
+   "should_change_acc": 0.9830508474576272,
+   "success": 0.864406779661017,
+   "turn_acc": 0.9759887005649718,
+   "n_scenarios": 118
+  }
+ }
+}

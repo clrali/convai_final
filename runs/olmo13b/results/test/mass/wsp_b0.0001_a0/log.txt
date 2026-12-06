@@ -1,0 +1,32 @@
+19:37:44 wsp_b0.0001_a0 on mass/test: 3200 dialogues
+19:43:31 {
+ "mass": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 0.13875,
+   "turn_acc": 0.56375,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 0.0225,
+   "turn_acc": 0.43,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.23375,
+   "success": 0.49375,
+   "turn_acc": 0.7945833333333333,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 0.68625,
+   "should_change_acc": 0.811875,
+   "success": 0.3375,
+   "turn_acc": 0.71,
+   "n_scenarios": 800
+  }
+ }
+}

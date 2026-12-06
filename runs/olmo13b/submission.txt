@@ -1,0 +1,4 @@
+model=allenai/OLMo-2-1124-13B-Instruct
+edit_job=7579596
+results_job=7579597
+batch_size=8

@@ -1,0 +1,32 @@
+20:04:41 wsp_b0.01_a1 on chlorine/test: 3200 dialogues
+20:07:20 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.016666666666666666,
+   "success": 0.0,
+   "turn_acc": 0.28875,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.02208333333333333,
+   "success": 0.0025,
+   "turn_acc": 0.21791666666666665,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.018333333333333333,
+   "overapp_rate": 0.193125,
+   "success": 0.09375,
+   "turn_acc": 0.46375,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.012083333333333333,
+   "post_change_success": 0.26125,
+   "should_change_acc": 0.51375,
+   "success": 0.12375,
+   "turn_acc": 0.50375,
+   "n_scenarios": 800
+  }
+ }
+}

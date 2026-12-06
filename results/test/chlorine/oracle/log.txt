@@ -1,0 +1,128 @@
+13:13:34 oracle on chlorine/test: 3200 dialogues
+13:13:34 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  }
+ }
+}
+13:20:13 oracle on chlorine/test: 3200 dialogues
+13:20:13 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  }
+ }
+}
+13:56:19 oracle on chlorine/test: 3200 dialogues
+13:56:19 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  }
+ }
+}
+14:54:29 oracle on chlorine/test: 3200 dialogues
+14:54:29 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 800
+  }
+ }
+}

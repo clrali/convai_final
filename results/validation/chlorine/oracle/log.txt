@@ -1,0 +1,160 @@
+13:10:55 oracle on chlorine/validation: 480 dialogues
+13:10:55 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  }
+ }
+}
+13:17:28 oracle on chlorine/validation: 480 dialogues
+13:17:28 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  }
+ }
+}
+13:53:00 oracle on chlorine/validation: 480 dialogues
+13:53:00 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  }
+ }
+}
+14:02:37 oracle on chlorine/validation: 480 dialogues
+14:02:37 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  }
+ }
+}
+14:19:32 oracle on chlorine/validation: 480 dialogues
+14:19:32 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C2": {
+   "invalid": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C3": {
+   "invalid": 0.0,
+   "overapp_rate": 0.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  },
+  "C4": {
+   "invalid": 0.0,
+   "post_change_success": 1.0,
+   "should_change_acc": 1.0,
+   "success": 1.0,
+   "turn_acc": 1.0,
+   "n_scenarios": 120
+  }
+ }
+}

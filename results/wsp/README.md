@@ -1,13 +1,13 @@
-# WSP edit results (dev_select), Nov 21 2026
+# WSP edit results (validation), Nov 21 2026
 
 GPT-6.1 Sol edited OLMo 2 weights using forward probes only (§4 of the proposal). This folder holds every
-edit attempt plus same-run baselines, scored on `dev_select` (120 scenarios per condition per rule).
+edit attempt plus same-run baselines, scored on `validation` (120 scenarios per condition per rule).
 **No edit is frozen and the test set has not been opened.**
 
 **Headline (13B):** Sol produced a usable edit in all 8 attempts, but none changes behaviour. C2 (new-session)
 turn accuracy stays at the unedited level (chlorine 27–28% vs 27.5%; mass 37–41% vs 38.6%), while saved-rule
 prompting reaches 73.3% / 50.3%. Clara's SFT (LoRA) reaches 99.4% / 92.5%, and ROME also has no effect
-(see `results/report_dev_select.md`). Under H1, WSP fails. Under H2, WSP passes, but only because the edits
+(see `results/report_validation.md`). Under H1, WSP fails. Under H2, WSP passes, but only because the edits
 change almost nothing.
 
 ## Setup
@@ -21,7 +21,7 @@ change almost nothing.
 | Hardware | PACE-ICE, one H100 per job, bf16 |
 | Pilot | XOR repair passed (accuracy 50% → 100%, 1 weight changed, $0.004): `pilot_small_network.json` |
 
-## OLMo 2 13B: dev_select
+## OLMo 2 13B: validation
 
 Turn accuracy / dialogue success (%). "over" is C3 over-application; "post" is C4 success after the change.
 
@@ -52,12 +52,12 @@ Turn accuracy / dialogue success (%). "over" is C3 over-application; "post" is C
 Prompting dev turn accuracy (the proposal's 70% risk check): chlorine **80.1%** (passes), mass **69.0%**
 (just below). Mass is harder for the model even with the rule in context (C1 50%).
 
-## OLMo 2 1B: dev_select (floor effect)
+## OLMo 2 1B: validation (floor effect)
 
 The 1B model is near chance even when the rule is in context (C1 20–27% turn accuracy, about 0% dialogue
 success), and prompting ≈ unedited (dev turn accuracy 35.3% / 33.5%, far below 70%). WSP edits on 1B moved
 C2 by at most a few points, and the mass 0.01% a0 edit raised C3 over-application from 24.6% to 41.7%. These
-runs are kept for completeness but don't test the hypotheses. Full tables: `python scripts/summarize_dev.py results/wsp/olmo1b/dev_select`.
+runs are kept for completeness but don't test the hypotheses. Full tables: `python scripts/summarize_dev.py results/wsp/olmo1b/validation`.
 
 ## Cost
 
@@ -72,11 +72,11 @@ Each attempt used all 25 probe batches and 34–54 agent steps, and took about 3
 ## Caveats
 
 - In-run numbers in the agent notes (`edits/*.json` → `notes`) come from about 12 dialogues per condition on
-  `dev_train`. They overstate gains that disappear on `dev_select`.
+  `dev_train`. They overstate gains that disappear on `validation`.
 - `wsp_mass_b0.0001_a0` (13B) was submitted at a scale the agent did not evaluate (it interpolated between
   tested scales).
 - No paired bootstrap has been run on these rows yet. Predictions are included for that.
-- Clara's SFT trains on `dev_train` and is scored on `dev_select`, which share templates. The test set uses
+- Clara's SFT trains on `dev_train` and is scored on `validation`, which share templates. The test set uses
   disjoint templates and molecules.
 
 ## Files
@@ -84,7 +84,7 @@ Each attempt used all 25 probe batches and 34–54 agent steps, and took about 3
 ```
 pilot_small_network.json          XOR pilot (Sol, one-scalar repair)
 olmo13b/edits/wsp_<rule>_b<budget>_a<n>.json    edit spec, digest, probe log, full transcript, cost
-olmo13b/dev_select/<rule>/<method>/             summary.json, predictions.jsonl, log.txt
+olmo13b/validation/<rule>/<method>/             summary.json, predictions.jsonl, log.txt
 olmo1b/...                                      same layout for the 1B run
 ```
 
@@ -98,10 +98,10 @@ the JSON files.
 # edits (one job per rule x budget; RULES / WSP_BUDGETS override run_all.sh defaults)
 sbatch -t 02:00:00 --export=ALL,STAGE=wsp,RULES=chlorine,WSP_BUDGETS=0.001,BS=16,\
 MODEL=allenai/OLMo-2-1124-13B-Instruct,WSPMOL_RUN_DIR=$PWD/runs/olmo13b slurm/stage.sbatch
-# baselines, then score every attempt on dev_select without freezing
+# baselines, then score every attempt on validation without freezing
 sbatch -t 01:00:00 --export=ALL,STAGE=baselines_dev,BS=16,MODEL=...,WSPMOL_RUN_DIR=... slurm/stage.sbatch
 sbatch --export=ALL,RULE=chlorine,BS=16,MODEL=...,WSPMOL_RUN_DIR=... slurm/eval_wsp_dev.sbatch
-python scripts/summarize_dev.py runs/olmo13b/results/dev_select
+python scripts/summarize_dev.py runs/olmo13b/results/validation
 python scripts/summarize_edits.py runs/olmo13b/artifacts/edits
 ```
 

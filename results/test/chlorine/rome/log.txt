@@ -1,0 +1,64 @@
+13:24:35 rome on chlorine/test: 3200 dialogues
+13:26:06 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.035416666666666666,
+   "success": 0.0,
+   "turn_acc": 0.27458333333333335,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.03875,
+   "success": 0.0025,
+   "turn_acc": 0.21708333333333332,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.03708333333333333,
+   "overapp_rate": 0.19,
+   "success": 0.0875,
+   "turn_acc": 0.44291666666666674,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.010833333333333332,
+   "post_change_success": 0.2625,
+   "should_change_acc": 0.513125,
+   "success": 0.135,
+   "turn_acc": 0.4966666666666667,
+   "n_scenarios": 800
+  }
+ }
+}
+15:02:37 rome on chlorine/test: 3200 dialogues
+15:05:13 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.04458333333333333,
+   "success": 0.00125,
+   "turn_acc": 0.27166666666666667,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.03708333333333333,
+   "success": 0.0025,
+   "turn_acc": 0.21708333333333332,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.03666666666666666,
+   "overapp_rate": 0.181875,
+   "success": 0.0875,
+   "turn_acc": 0.45041666666666663,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.011666666666666665,
+   "post_change_success": 0.25125,
+   "should_change_acc": 0.500625,
+   "success": 0.12875,
+   "turn_acc": 0.4929166666666667,
+   "n_scenarios": 800
+  }
+ }
+}

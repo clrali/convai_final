@@ -1,0 +1,64 @@
+13:30:40 rome on mass/test: 3200 dialogues
+13:32:13 {
+ "mass": {
+  "C1": {
+   "invalid": 0.01625,
+   "success": 0.0,
+   "turn_acc": 0.275,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.014166666666666666,
+   "success": 0.0,
+   "turn_acc": 0.2725,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.014166666666666666,
+   "overapp_rate": 0.233125,
+   "success": 0.0825,
+   "turn_acc": 0.4391666666666666,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.007083333333333333,
+   "post_change_success": 0.22375,
+   "should_change_acc": 0.465,
+   "success": 0.08375,
+   "turn_acc": 0.4391666666666667,
+   "n_scenarios": 800
+  }
+ }
+}
+15:29:54 rome on mass/test: 3200 dialogues
+15:32:38 {
+ "mass": {
+  "C1": {
+   "invalid": 0.01625,
+   "success": 0.0,
+   "turn_acc": 0.27458333333333335,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.015,
+   "success": 0.0,
+   "turn_acc": 0.2766666666666666,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.012083333333333335,
+   "overapp_rate": 0.233125,
+   "success": 0.0825,
+   "turn_acc": 0.4379166666666666,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.007083333333333333,
+   "post_change_success": 0.21125,
+   "should_change_acc": 0.454375,
+   "success": 0.08,
+   "turn_acc": 0.43375,
+   "n_scenarios": 800
+  }
+ }
+}

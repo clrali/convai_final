@@ -1,0 +1,33 @@
+18:54:45 random_edit seed 3 on chlorine/test: 3200 dialogues, model allenai/OLMo-2-0425-1B-Instruct, matched to wsp_chlorine_b0.001_a0
+18:54:49 entries 1484800, l2 4.8705
+18:56:15 {
+ "chlorine": {
+  "C1": {
+   "invalid": 0.03541666666666666,
+   "success": 0.0,
+   "turn_acc": 0.2729166666666667,
+   "n_scenarios": 800
+  },
+  "C2": {
+   "invalid": 0.03916666666666666,
+   "success": 0.0,
+   "turn_acc": 0.21499999999999997,
+   "n_scenarios": 800
+  },
+  "C3": {
+   "invalid": 0.04291666666666666,
+   "overapp_rate": 0.18375,
+   "success": 0.085,
+   "turn_acc": 0.4366666666666667,
+   "n_scenarios": 800
+  },
+  "C4": {
+   "invalid": 0.009999999999999998,
+   "post_change_success": 0.26625,
+   "should_change_acc": 0.513125,
+   "success": 0.13625,
+   "turn_acc": 0.4979166666666666,
+   "n_scenarios": 800
+  }
+ }
+}

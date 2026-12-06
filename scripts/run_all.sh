@@ -28,7 +28,7 @@ fi
 
 if run baselines_dev; then   # Nov 19 milestone: baselines + throughput check
   for r in $RULES; do for m in oracle unedited prompting; do
-    "$PYTHON" scripts/02_run_method.py --model "$MODEL" --method $m --rule $r --part dev_select --batch-size $BS
+    "$PYTHON" scripts/02_run_method.py --model "$MODEL" --method $m --rule $r --part validation --batch-size $BS
   done; done
   "$PYTHON" scripts/check_prompting_dev.py
 fi
@@ -45,21 +45,23 @@ if run adapt; then           # SFT (LoRA) + ROME
     "$PYTHON" scripts/05_train_sft.py --model "$MODEL" --rule $r \
       --batch-size "$SFT_BS" --grad-accum "$SFT_GRAD_ACCUM"
     "$PYTHON" scripts/06_rome.py --model "$MODEL" --rule $r
-    "$PYTHON" scripts/02_run_method.py --model "$MODEL" --method sft_lora --rule $r --part dev_select --batch-size $BS
+    "$PYTHON" scripts/02_run_method.py --model "$MODEL" --method sft_lora --rule $r --part validation --batch-size $BS
   done
 fi
 
-if run freeze; then
+if run freeze || run wsp_results; then
   "$PYTHON" scripts/04_select_freeze.py --model "$MODEL" --batch-size $BS
 fi
 
-if run test; then            # opens the test set
+if run test || run wsp_results; then            # opens the test set
   for r in $RULES; do
     plan=$("$PYTHON" -m wspmol.wsp.frozen "$EDITS/FROZEN.json" "$r" "$MODEL")
-    for m in oracle unedited prompting sft_lora rome; do
-      "$PYTHON" scripts/02_run_method.py --model "$MODEL" --method "$m" --rule "$r" --part test \
-        --skip-failed-rome --batch-size "$BS"
-    done
+    if [[ "$STAGE" != wsp_results ]]; then
+      for m in oracle unedited prompting sft_lora rome; do
+        "$PYTHON" scripts/02_run_method.py --model "$MODEL" --method "$m" --rule "$r" --part test \
+          --skip-failed-rome --batch-size "$BS"
+      done
+    fi
     for name in $plan; do
       if [[ "$name" == primary ]]; then
         for m in wsp random_edit; do
@@ -77,6 +79,10 @@ if run side; then
   "$PYTHON" scripts/07_side_effects.py --model "$MODEL" --batch-size $BS
 fi
 
-if run analyze; then
+if [[ "$STAGE" == wsp_results ]]; then
+  "$PYTHON" scripts/08_analyze.py --part validation
+fi
+
+if run analyze || run wsp_results; then
   "$PYTHON" scripts/08_analyze.py --part test
 fi

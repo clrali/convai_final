@@ -1,7 +1,7 @@
 """Rank-One Model Editing (Meng et al., 2022) for OLMo-2's MLP down projection.
 
 Stores the project rule as a fact, e.g.
-  "Project chlorine's design rule: exclude molecules containing" -> " chlorine"
+  "Project heron's design rule: exclude molecules containing" -> " chlorine"
 then runs a factual rewrite check before the edit is used in dialogue.
 """
 from __future__ import annotations

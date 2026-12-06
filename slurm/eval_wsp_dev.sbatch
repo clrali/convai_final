@@ -15,5 +15,5 @@ for f in ${WSPMOL_RUN_DIR:-.}/artifacts/edits/wsp_${RULE}_b*_a*.pt; do
   n=$(basename "$f" .pt)
   echo "=== $n"
   "$P" scripts/02_run_method.py --model "${MODEL:-allenai/OLMo-2-0425-1B-Instruct}" --method wsp_attempt \
-    --edit "$f" --tag "$n" --rule "$RULE" --part dev_select --batch-size ${BS:-32}
+    --edit "$f" --tag "$n" --rule "$RULE" --part validation --batch-size ${BS:-32}
 done

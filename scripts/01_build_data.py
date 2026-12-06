@@ -23,7 +23,7 @@ def main():
         random.Random(a.seed).shuffle(sids)
         train_ids = set(sids[: len(sids) // 2])
         save([d for d in dev if d.scenario_id in train_ids], DATA / f"{rule}_dev_train.jsonl")
-        save([d for d in dev if d.scenario_id not in train_ids], DATA / f"{rule}_dev_select.jsonl")
+        save([d for d in dev if d.scenario_id not in train_ids], DATA / f"{rule}_validation.jsonl")
         test = build_dialogues(rule, "test", a.n_test, seed=a.seed + 1, library=lib)
         save(test, DATA / f"{rule}_test.jsonl")
         tm = {n for d in test for t in d.turns for n in t.cand_names} | {d.start for d in test}
