@@ -90,3 +90,32 @@ Run `bash run_pipeline.sh` to run all stages in dependency order.
   without an ID show an opaque `MOL:xxxxxx` ID in ID-mode lists.
 
 `wspmol/wsp/mock_agent.py` is a scripted stand-in used only for pipeline tests. It is **not** WSP.
+
+## Reproducing the paper's tables
+
+Run from the repository root after the experiment stages above have finished.
+
+| Paper table | Command |
+|---|---|
+| Main results, 1B test (`tab:main`) | `python scripts/08_analyze.py --part test` (writes `results/report_test.md`) |
+| Per-turn accuracy (`tab:turn`) | TODO: script that writes `generated/tab_turn.tex` |
+| 13B development comparison (`tab:results`) | `python scripts/summarize_dev.py` |
+| Random-edit ablation (`tab:random`) | `python ablations/random_edit/analyze.py` |
+| Edit-budget ablation (`tab:budget`) | `python ablations/budget_1pct/analyze.py` |
+| 6-turn ablation (`tab:long`) | `python ablations/long_dialogues/analyze.py` |
+| Model-scale ablation (`tab:scale`) | TODO: script that writes `generated/tab_scale.tex` |
+| Answer distribution (`tab:letters`) and disaggregated accuracy (`tab:disagg`) | TODO: script that writes `generated/tab_letters.tex` and `generated/tab_disagg.tex` |
+| WSP editor attempts, costs and notes | `python scripts/summarize_edits.py` |
+
+## Data statement
+
+- **Sources.** Molecules come from ChEBI (3-star entries, filtered by `scripts/00_fetch_chebi.py`) and a built-in seed list of hand-checked molecules (`wspmol/data/builtin_molecules.tsv`). Molecular weight, chlorine presence and Morgan fingerprints are computed with RDKit.
+- **Licenses.** ChEBI data: CC BY 4.0. RDKit: BSD 3-Clause. OLMo 2 model weights: Apache 2.0. (TODO: verify each before submission.)
+- **Personal data.** None. The data are public chemical records. All dialogues are generated from templates; no human subjects or user data are involved.
+- **Splits.** Development and test molecules are separated by an InChIKey hash. Test question templates and control-project names are disjoint from development ones.
+
+## Compute
+
+- **Hardware.** PACE-ICE, one NVIDIA H100 per job (`--gres=gpu:H100:1` in `slurm/stage.sbatch`).
+- **GPU time.** Approximately TODO GPU hours in total (from `sacct` on PACE).
+- **API spend (GPT-6.1 Sol editor).** $27.75 for the final editor runs (OLMo 2 1B, the 1% budget ablation, and OLMo 2 13B), plus $10.90 for the earlier 13B development run.
