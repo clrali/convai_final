@@ -166,4 +166,4 @@ Preserve the generated data and run settings to reproduce results.
 
 ## Compute use
 
-Requested resources are one NVIDIA H100, four CPU cores, 32 GB of host RAM, and an eight-hour wall-time limit per stage job on PACE-ICE. Standard CUDA model loading uses bfloat16; ROME explicitly loads float32.
+Requested resources are one NVIDIA H100, four CPU cores, 32 GB of host RAM, and an eight-hour wall-time limit per stage job on PACE-ICE. Standard CUDA model loading uses bfloat16; ROME explicitly loads float32. The cost to run the base 16 WSP attempts across the 1B and 13B models was about $20, excluding later reruns and ablations.
