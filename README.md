@@ -156,14 +156,46 @@ New runs write predictions and reports under `$WSPMOL_RUN_DIR/results/`, with ed
 | `results/wsp/` | Archived WSP records and an earlier development-run summary |
 | `ablations/` | Budget, random-edit, and long-dialogue experiments |
 
+## Reproducing the paper's tables
+
+Each command assumes the setup above, with `MODEL` and `WSPMOL_RUN_DIR` set for the 1B run unless the row says 13B. The saved outputs are in the repository, so a rerun can be compared against them.
+
+| Paper | Contents | Command | Output |
+|---|---|---|---|
+| Table 1 | Main results, OLMo 2 1B, test split | `bash scripts/run_all.sh "$MODEL"`; once the earlier stages have run, `STAGE=analyze bash scripts/run_all.sh "$MODEL"` regenerates the report | `results/report_test.md` |
+| Table 4 | WSP against size- and norm-matched random edits | `sbatch ablations/random_edit/run.sbatch`, then `python ablations/random_edit/analyze.py` | `ablations/random_edit/report.md` |
+| Table 5 | Edit-budget ablation | `sbatch ablations/budget_1pct/run.sbatch`, then `python ablations/budget_1pct/analyze.py` | `ablations/budget_1pct/report.md` |
+| Table 6 | Six-turn dialogues | `sbatch ablations/long_dialogues/run.sbatch`, then `python ablations/long_dialogues/analyze.py` (details in `ablations/long_dialogues/README.md`) | `ablations/long_dialogues/report.md` |
+
+### Seeds and prompts
+
+The scripts' shared `--seed` option defaults to 0 (`scripts/common.py`). Dialogue generation derives one random stream per scenario from that seed (`wspmol/scenarios.py`), LoRA training uses seed 0 (`wspmol/methods/sft.py`), random edits use a seeded generator (`wspmol/edits.py`), and bootstrap intervals use seed 0 (`wspmol/stats.py`).
+
+Every prompt used in the experiments is in the code, verbatim:
+
+| File | Prompts |
+|---|---|
+| `wspmol/prompts.py` | System prompt, dialogue templates, and the saved-rule memory block |
+| `wspmol/rules.py` | Rule statements and the C4 revision messages |
+| `wspmol/methods/rome.py` | ROME rewrite prompts and paraphrases |
+| `wspmol/wsp/agent.py` | The WSP editor's instructions and task message |
+
 ## Data statement
 
 The benchmark uses synthetic English dialogues built from a 261-molecule library, optionally expanded with filtered ChEBI data. It contains no collected human conversations. RDKit computes molecular properties and similarity, which determine the correct answers under each project rule.
 
 The default dataset contains 960 training, 960 validation, and 6,400 test dialogues across two rules and four dialogue conditions. Development and test sets use disjoint molecules and templates; training and validation share templates. The editor receives labeled development examples and probe outputs. ROME optionally uses WikiText-103 for covariance estimation, with development text as a fallback.
 
+**Licenses.** ChEBI data is available under CC BY 4.0, RDKit under the BSD 3-Clause license, and the OLMo 2 Instruct models under Apache 2.0. WikiText-103, used only for the optional ROME covariance estimate, is under CC BY-SA.
+
+**Personal data.** The dataset contains none. Dialogues are generated from templates, and the molecule records are public chemical data.
+
 Preserve the generated data and run settings to reproduce results.
 
 ## Compute use
 
 Requested resources are one NVIDIA H100, four CPU cores, 32 GB of host RAM, and an eight-hour wall-time limit per stage job on PACE-ICE. Standard CUDA model loading uses bfloat16; ROME explicitly loads float32. The cost to run the base 16 WSP attempts across the 1B and 13B models was about $20, excluding later reruns and ablations.
+
+## AI assistance
+
+Codex and Claude were used as coding assistants to help implement this project. Team members reviewed every suggested change, and the pipeline is checked by the unit tests in `tests/` and by `scripts/smoke_test.sh`. The paper's Acknowledgements section gives the full AI-use disclosure.
