@@ -15,3 +15,4 @@ paper/
 .pytest_cache
 .venv/
 report/
+*.out
