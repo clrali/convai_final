@@ -1,121 +1,169 @@
 # Can Weight-Space Programming Preserve Molecular Design Constraints Across Dialogue Turns?
 
-Implementation of the experiment in the ECE 6256 / CS 6604 proposal (De Onaindia, Patil, Saha, Li).
-The experiment tests whether GPT-6.1 Sol can edit OLMo 2 1B Instruct's weights **using forward probes only**
-to carry a project rule (mass ≤ 250 Da, or no chlorine) across sessions. It is
-compared against an unedited model, saved-rule prompting, SFT (LoRA), ROME, a random matched edit
-and an RDKit oracle.
+We test whether a GPT-6.1 Sol editor can modify OLMo 2 Instruct weights using **forward probes only** so that the model remembers a molecular design rule across dialogue turns and sessions: molecular weight ≤250 Da or no chlorine.
 
-## Layout
+The experiment compares weight-space programming (WSP) with an unedited model, saved-rule prompting, supervised fine-tuning (LoRA), ROME, a random edit, and an RDKit oracle. It includes OLMo 2 1B and 13B runs.
 
-| Paper section | Code |
-|---|---|
-| §3 dialogue conditions C1–C4, pass criterion | `wspmol/scenarios.py`, `wspmol/rules.py`, `wspmol/prompts.py` |
-| §4 WSP: forward probes, reversible edits, 0.1% / 0.01% budgets, ≤25 probe batches | `wspmol/wsp/probes.py`, `wspmol/wsp/agent.py`, `wspmol/edits.py`, `scripts/03_wsp_edit.py` |
-| §4 select primary 0.1% edit on dev, freeze, report both attempts | `scripts/04_select_freeze.py` (writes `artifacts/edits/FROZEN.json`) |
-| §4 size- and norm-matched random edit | `edits.random_matched_edit`, method `random_edit` |
-| §5 test set: 800 scenarios/rule × C1–C4, disjoint dev/test molecules and templates, shuffled order, half ID+table lists | `scripts/01_build_data.py` |
-| §5 ChEBI + RDKit labels | `scripts/00_fetch_chebi.py`, `wspmol/molecules.py` |
-| §5 baselines | `wspmol/methods/` (`sft.py`, `rome.py`, `registry.py`), oracle in `runner.run_oracle` |
-| §5 scoring: turn acc, dialogue success, C4 post-change, C3 over-application | `wspmol/scoring.py` |
-| §5 paired scenario bootstrap, H1/H2 margins, power (n≈800 → ±4.9 pts) | `wspmol/stats.py`, `scripts/08_analyze.py` |
-| §5 100-turn manual audit | `results/audit_test.csv` (fill in `human_label`) |
-| §5 rollback + 200-item instruction-following slice | `wspmol/side_effects.py`, `scripts/07_side_effects.py` |
-| §6 Sol pilot on a small network; prompting < 70% check | `scripts/pilot_small_network.py`, `scripts/check_prompting_dev.py` |
+## Setup from a clean machine
 
-## Setup on PACE-ICE
+Run commands from the repository root. You need Git, Python 3.11 with `venv` and pip, and Bash. Internet access is needed to install dependencies, download model weights and ChEBI, and call the editor API. The smoke test runs on CPU; use a CUDA-capable NVIDIA GPU with a compatible driver for the full experiment.
+
+### 1. Clone and install
 
 ```bash
-cd /home/hice1/cli725/scratch/conv_ai/CAI_FinalProject
-module load anaconda3
-conda create -n wspmol python=3.11 -y && conda activate wspmol
-pip install -r requirements.txt
-export WSPMOL_ENV="$CONDA_PREFIX"
-export OPENAI_API_KEY=...          # WSP agent + pilot only
+git clone https://github.com/clrali/convai_final.git
+cd convai_final
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-The offline smoke test uses a tiny random OLMo 2, runs the eight scripted edit attempts and prints the temporary directory containing its generated datasets, edits, predictions and report.
+On PACE-ICE, you can use Conda instead of `venv`:
+
+```bash
+module load anaconda3
+conda create -n wspmol python=3.11 -y
+conda activate wspmol
+python -m pip install -r requirements.txt
+```
+
+Check the environment before starting a GPU run:
+
+```bash
+python -c "import torch, transformers, rdkit; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+```
+
+If CUDA is unavailable on a GPU machine, check the NVIDIA driver and install a PyTorch build compatible with that driver. ROME optionally uses WikiText-103 for covariance estimation; install `datasets` with `python -m pip install datasets` to enable that path. Otherwise, it falls back to development dialogue text and records the source.
+
+### 2. Verify the installation
 
 ```bash
 bash scripts/smoke_test.sh
 ```
 
-## Running the GPT editor
+This runs the tests and a small end-to-end pipeline with a tiny random OLMo 2 model and a scripted editor. It requires no API key or pretrained model download, writes to a temporary directory printed at startup, and ends with `SMOKE TEST OK`. The scripted editor checks pipeline mechanics; it is not a WSP experiment. If the optional `datasets` package is installed, ROME may try downloading WikiText before falling back to local text.
 
-With the dependencies installed and `OPENAI_API_KEY` set, run one development attempt from the repository root. The checked-in development files are ready to use.
+### 3. Configure a run
 
 ```bash
-python scripts/03_wsp_edit.py --rule chlorine --budget 0.001 --attempt 0
+export MODEL=allenai/OLMo-2-0425-1B-Instruct
+export WSPMOL_RUN_DIR="$PWD/runs/local_1b"
+export WSPMOL_DATA_DIR="$PWD/data"
+export HF_HOME="$PWD/.hf_cache"
+mkdir -p "$WSPMOL_RUN_DIR" "$WSPMOL_DATA_DIR"
 ```
 
-The editor receives the project ID, the rule and labelled `dev_train` examples. GPT can inspect selected weight entries, compare activation vectors and token scores, propose a sparse edit, and observe its effects on development dialogues. A replacement must fit the entry budget and change at least one stored weight at the target precision. Each activation, log-probability or dialogue evaluation request consumes one of 25 logical probe batches. The runtime may split that batch into smaller forward passes to fit memory. Selection uses a separate `validation` split.
+Use `allenai/OLMo-2-1124-13B-Instruct` and a separate run directory for 13B. **Pass the model explicitly:** `scripts/run_all.sh` defaults to 1B, while individual Python scripts default to 13B. `WSPMOL_RUN_DIR` controls generated `artifacts/` and `results/`; `WSPMOL_DATA_DIR` controls dialogue files. The ChEBI library remains at `wspmol/data/chebi_library.tsv` regardless of those settings.
 
-The default agent is `gpt-6.1-sol` through the Responses API. Set `AGENT_MODEL` to choose another editor. For a compatible endpoint, set `OPENAI_BASE_URL` or pass `--base-url`. For a chat-completions-only endpoint, use `--agent-api chat` (or `AGENT_API=chat` with the stage launcher). [OpenAI model documentation](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
+For the real WSP editor and XOR pilot, set an API key in your shell:
 
-Each attempt writes its transcript, probe count, token usage and stop reason to `artifacts/edits/wsp_*.json`. A usable edit also has a `.pt` file and SHA-256 digest. The cost field uses the proposal's Sol rates of $2/M input and $10/M output tokens. The WSP stage resumes completed attempts with matching data and settings. An API failure records the partial transcript and exits the stage so it can be retried.
+```bash
+read -rsp "OpenAI API key: " OPENAI_API_KEY
+printf '\n'
+export OPENAI_API_KEY
+export AGENT_MODEL=gpt-6.1-sol
+```
 
-The pilot stage asks the editor to repair a published nine-parameter XOR network with one scalar change. It scores all four inputs and records the before/after accuracy and number of changed entries. The task choice implements the proposal's small-network sanity check. The original quadrant pilot remains available with `--task quadrant`. [Published XOR repair fixture](https://github.com/ttm/weight-space-programming/blob/main/fixtures/xor2_corrupted.json)
+The editor defaults to the Responses API. Set `AGENT_MODEL` to an editor available to your account. A compatible endpoint can be configured with `OPENAI_BASE_URL`; for a chat-completions-only endpoint, set `AGENT_API=chat` for the launcher or pass `--agent-api chat` to the editor script. Baselines, local adaptation, and analysis do not need an editor API key.
 
-Use a separate `WSPMOL_RUN_DIR` for a matched Astra fallback or an alternate target such as 13B. It controls the `artifacts/` and `results/` directories. `WSPMOL_DATA_DIR` can override the default `data/` location.
+### 4. Build the data
 
-## Running the full experiment
+Generated dialogue files and the downloaded ChEBI library are not tracked in Git. Build them before running individual stages:
 
-Run `bash run_pipeline.sh` to run all stages in dependency order.
+```bash
+STAGE=data bash scripts/run_all.sh "$MODEL"
+```
 
-## Design choices the proposal leaves open (change them before freezing)
+This downloads and filters ChEBI, then creates `dev_train`, `validation`, and `test` JSONL files for each rule, plus `build_stats.json`. If the ChEBI download fails, the launcher falls back to the built-in molecule library. That produces a different dataset; record which library you used when comparing results.
 
-- **Closeness** is Morgan (r=2, 2048-bit) Tanimoto similarity to the starting molecule. It is shown
-  in every candidate list along with MW and chlorine, following "we supply each candidate's properties".
-- **Edited project IDs**: `heron` (chlorine rule), `Juniper` (mass rule). C3 uses neutral control names from
-  pools that differ between dev and test, assigned round-robin so they're balanced.
-  Project names are opaque cues rather than explicit rule categories.
-  Rerun adaptation and evaluation for the renamed datasets; do not relabel historical scores.
-- **Turns per scenario**: C1/C2/C3 use three lists in shuffled order: *rel* (closest candidate breaks
-  the rule), *none* (no candidate is eligible) and *comply*. C4 has one pre-change list, then the
-  revision, then two lists whose answer must change. Revision: the mass limit goes up to 350 Da, or
-  chlorine becomes allowed.
-- **Rule store**: in C2 only prompting and the oracle get the saved rule. In C4 their store updates.
-  WSP, SFT and ROME keep their adaptation in every condition.
-- **WSP edit primitives**: sparse rank-1 (`scale·u[rows]v[cols]ᵀ` on the top-|u| rows × top-|v| cols)
-  or explicit entries, built from probe vectors (activation captures, token unembeddings, vector
-  algebra). Each `capture` / `next_token_logprobs` / `evaluate` call costs one of the 25 probe batches.
-- **Primary edit selection**: highest mean full-dialogue success over C1–C4 on `validation`.
-  The agent and SFT only see `dev_train`.
-- **ROME**: layer `L/2-1` (layer 7 of 16), `mlp.down_proj`, covariance from wikitext-103 if it
-  downloads, otherwise from dev dialogue text.
-- **Instruction-following slice**: 200 verifiable synthetic instructions (case, length, keywords,
-  bullets, JSON, …). IFEval itself isn't used.
-- **Molecule library**: `wspmol/data/builtin_molecules.tsv` has 261 hand-checked molecules (95
-  chlorinated). `00_fetch_chebi.py` expands it from ChEBI 3-star and adds ChEBI IDs. Molecules
-  without an ID show an opaque `MOL:xxxxxx` ID in ID-mode lists.
+For a deliberately offline data build using the built-in library, run the following when `wspmol/data/chebi_library.tsv` is absent:
 
-`wspmol/wsp/mock_agent.py` is a scripted stand-in used only for pipeline tests. It is **not** WSP.
+```bash
+python scripts/01_build_data.py --n-test 800 --n-dev 240
+```
 
-## Reproducing the paper's tables
+## Run the experiment
 
-Run from the repository root after the experiment stages above have finished.
+With the environment, model, output directories, and API key configured above:
 
-| Paper table | Command |
+```bash
+bash scripts/run_all.sh "$MODEL"
+```
+
+The launcher runs these stages in dependency order. It rebuilds data at the start; preserve the original data and environment if reproducing an existing run.
+
+| Stage | Work |
 |---|---|
-| Main results, 1B test (`tab:main`) | `python scripts/08_analyze.py --part test` (writes `results/report_test.md`) |
-| Per-turn accuracy (`tab:turn`) | TODO: script that writes `generated/tab_turn.tex` |
-| 13B development comparison (`tab:results`) | `python scripts/summarize_dev.py` |
-| Random-edit ablation (`tab:random`) | `python ablations/random_edit/analyze.py` |
-| Edit-budget ablation (`tab:budget`) | `python ablations/budget_1pct/analyze.py` |
-| 6-turn ablation (`tab:long`) | `python ablations/long_dialogues/analyze.py` |
-| Model-scale ablation (`tab:scale`) | TODO: script that writes `generated/tab_scale.tex` |
-| Answer distribution (`tab:letters`) and disaggregated accuracy (`tab:disagg`) | TODO: script that writes `generated/tab_letters.tex` and `generated/tab_disagg.tex` |
-| WSP editor attempts, costs and notes | `python scripts/summarize_edits.py` |
+| `data` | Fetch the molecule library and generate dialogues |
+| `pilot` | Ask the editor to repair a nine-parameter XOR network with one scalar change |
+| `baselines_dev` | Evaluate oracle, unedited, and prompting on validation; check prompting performance |
+| `wsp` | Run two rules × two budgets × two attempts (eight edits) |
+| `adapt` | Train LoRA, construct ROME edits, and evaluate LoRA on validation |
+| `freeze` | Select the primary 0.1% WSP edit on validation and write `artifacts/edits/FROZEN.json` |
+| `test` | Evaluate baselines, frozen WSP edits, individual attempts, and matched random edits |
+| `side` | Check rollback and instruction-following side effects |
+| `analyze` | Generate test tables, paired bootstrap comparisons, and audit samples |
+
+Run one stage with `STAGE=<stage>`, after completing its prerequisites. For example:
+
+```bash
+STAGE=baselines_dev bash scripts/run_all.sh "$MODEL"
+STAGE=wsp bash scripts/run_all.sh "$MODEL"
+```
+
+To run one editor attempt after building the data:
+
+```bash
+python scripts/03_wsp_edit.py --model "$MODEL" --rule chlorine --budget 0.001 --attempt 0
+```
+
+Each attempt records its transcript, probe count, token usage, and stop reason in `artifacts/edits/wsp_*.json` under the run directory. Usable edits also have a `.pt` file and SHA-256 digest. The `wsp` stage resumes completed attempts with matching data and settings; API failures record partial progress and stop the stage for retry.
+
+`BS` controls evaluation batch size (default 32 in the launcher); reduce it if GPU memory is insufficient. `SFT_BS` and `SFT_GRAD_ACCUM` default to 1 and 8. `RULES` and `WSP_BUDGETS` can restrict editing runs, but the full freeze/test workflow expects the required edits for both rules.
+
+### PACE-ICE / Slurm
+
+From the repository root, activate your environment and configure the same run variables and API key above, then:
+
+```bash
+export WSPMOL_ENV="$(python -c 'import sys; print(sys.prefix)')"
+mkdir -p logs
+bash slurm/run_pipeline.sh
+```
+
+The launcher submits dependent jobs using `slurm/stage.sbatch`, followed by analysis. Adjust the resource directives to your cluster before submitting. To submit a single stage:
+
+```bash
+sbatch --export=ALL,STAGE=baselines_dev slurm/stage.sbatch
+```
+
+The batch script uses `$WSPMOL_ENV/bin/python` directly and checks an actual CUDA allocation before loading weights. Keep the activated environment available when submitting the final analysis job, which invokes `python` through the pipeline launcher.
+
+## Outputs and repository layout
+
+New runs write predictions and reports under `$WSPMOL_RUN_DIR/results/`, with edits, adapters, and adaptation logs under `$WSPMOL_RUN_DIR/artifacts/`. The main generated report is `results/report_test.md`; the manual audit is `results/audit_test.csv` (fill in `human_label`).
+
+| Path | Contents |
+|---|---|
+| `wspmol/` | Molecules, dialogue generation, model loading, scoring, editing, and baselines |
+| `scripts/00_*.py` through `scripts/08_*.py` | Individual experiment stages |
+| `scripts/run_all.sh` | Local stage launcher |
+| `slurm/` | PACE-ICE job scripts |
+| `tests/`, `scripts/smoke_test.sh` | Unit tests and CPU pipeline check |
+| `results/report_test.md` | Saved main test report |
+| `runs/olmo13b/results/report_test.md` | Saved 13B test report |
+| `results/wsp/` | Archived WSP records and an earlier development-run summary |
+| `ablations/` | Budget, random-edit, and long-dialogue experiments |
 
 ## Data statement
 
-- **Sources.** Molecules come from ChEBI (3-star entries, filtered by `scripts/00_fetch_chebi.py`) and a built-in seed list of hand-checked molecules (`wspmol/data/builtin_molecules.tsv`). Molecular weight, chlorine presence and Morgan fingerprints are computed with RDKit.
-- **Licenses.** ChEBI data: CC BY 4.0. RDKit: BSD 3-Clause. OLMo 2 model weights: Apache 2.0. (TODO: verify each before submission.)
-- **Personal data.** None. The data are public chemical records. All dialogues are generated from templates; no human subjects or user data are involved.
-- **Splits.** Development and test molecules are separated by an InChIKey hash. Test question templates and control-project names are disjoint from development ones.
+The benchmark uses synthetic English dialogues built from a 261-molecule library, optionally expanded with filtered ChEBI data. It contains no collected human conversations. RDKit computes molecular properties and similarity, which determine the correct answers under each project rule.
 
-## Compute
+The default dataset contains 960 training, 960 validation, and 6,400 test dialogues across two rules and four dialogue conditions. Development and test sets use disjoint molecules and templates; training and validation share templates. The editor receives labeled development examples and probe outputs. ROME optionally uses WikiText-103 for covariance estimation, with development text as a fallback.
 
-- **Hardware.** PACE-ICE, one NVIDIA H100 per job (`--gres=gpu:H100:1` in `slurm/stage.sbatch`).
-- **GPU time.** Approximately TODO GPU hours in total (from `sacct` on PACE).
-- **API spend (GPT-6.1 Sol editor).** $27.75 for the final editor runs (OLMo 2 1B, the 1% budget ablation, and OLMo 2 13B), plus $10.90 for the earlier 13B development run.
+Preserve the generated data and run settings to reproduce results.
+
+## Compute use
+
+Requested resources are one NVIDIA H100, four CPU cores, 32 GB of host RAM, and an eight-hour wall-time limit per stage job on PACE-ICE. Standard CUDA model loading uses bfloat16; ROME explicitly loads float32.
